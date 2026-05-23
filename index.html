@@ -21,6 +21,7 @@
       --my: 50vh;
       --hero-x: 0px;
       --hero-y: 0px;
+      --studio-progress: 0;
     }
 
     * { box-sizing: border-box; }
@@ -98,7 +99,7 @@
       border: 1px solid rgba(255, 29, 45, .9);
       border-radius: 50%;
       box-shadow: 0 0 38px rgba(255, 29, 45, .22), inset 0 0 24px rgba(255, 29, 45, .08);
-      mix-blend-mode: multiply;
+      mix-blend-mode: screen;
       transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease;
     }
 
@@ -106,13 +107,13 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #1f241f;
+      background: #f5f0e7;
       box-shadow: 0 0 18px var(--red);
     }
 
     .cursor-label {
       margin: 42px 0 0 34px;
-      color: #1f241f;
+      color: rgba(245,240,231,.78);
       font-size: 10px;
       font-weight: 950;
       text-transform: uppercase;
@@ -242,9 +243,9 @@
       align-items: center;
       gap: 22px;
       padding: 10px 12px;
-      color: #1f241f;
-      background: rgba(250,250,246,.74);
-      border: 1px solid rgba(31,36,31,.16);
+      color: var(--paper);
+      background: rgba(7,7,7,.54);
+      border: 1px solid rgba(245,240,231,.18);
       backdrop-filter: blur(18px);
     }
 
@@ -263,8 +264,8 @@
       height: 48px;
       display: grid;
       place-items: center;
-      color: #f7fff0;
-      background: #1f241f;
+      color: #111;
+      background: #f7fff0;
       clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
       box-shadow: none;
     }
@@ -272,7 +273,7 @@
     .brand small {
       display: block;
       margin-top: 3px;
-      color: rgba(31,36,31,.62);
+      color: rgba(245,240,231,.58);
       font-size: 10px;
       font-weight: 900;
     }
@@ -281,7 +282,7 @@
       justify-self: center;
       display: flex;
       gap: clamp(16px, 2vw, 30px);
-      color: rgba(31,36,31,.62);
+      color: rgba(245,240,231,.62);
       font-size: 12px;
       font-weight: 950;
       text-transform: uppercase;
@@ -302,7 +303,7 @@
       position: absolute;
       top: 100%;
       left: 0;
-      color: #1f241f;
+      color: var(--paper);
       transition: transform .28s cubic-bezier(.19,1,.22,1);
     }
 
@@ -321,8 +322,8 @@
       min-width: 108px;
       justify-content: center;
       padding-inline: 18px;
-      color: #1f241f;
-      background: #c8ff00;
+      color: #111;
+      background: #f5f0e7;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 950;
@@ -350,18 +351,20 @@
       align-items: end;
       isolation: isolate;
       overflow: hidden;
-      background: #f9f9f4;
+      color: var(--paper);
+      background: #050303;
     }
 
     .home-hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -4;
+      z-index: -5;
       background:
-        linear-gradient(90deg, rgba(249,249,244,.95), rgba(249,249,244,.42) 34%, rgba(249,249,244,0) 68%),
-        url("assets/hd/qixuan-light-contour-cover-hd.jpg") 56% 50% / 112% auto no-repeat;
-      transform: scale(1.01) translate3d(var(--hero-x), var(--hero-y), 0);
+        radial-gradient(circle at 18% 42%, rgba(255,255,255,.16), transparent 16%),
+        radial-gradient(circle at 68% 32%, rgba(255,29,45,.18), transparent 24%),
+        linear-gradient(110deg, #040303 0%, #15100d 44%, #080202 100%);
+      transform: translate3d(calc(var(--hero-x) * .2), calc(var(--hero-y) * .2), 0);
       will-change: transform;
     }
 
@@ -369,11 +372,91 @@
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: 2;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 70% 36%, rgba(255,255,255,.12), transparent 24%),
-        linear-gradient(180deg, rgba(249,249,244,0) 58%, rgba(249,249,244,.96));
-      mix-blend-mode: normal;
+        radial-gradient(ellipse at 50% 45%, transparent 0 44%, rgba(0,0,0,.48) 84%),
+        linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.04) 52%, rgba(5,3,3,.9) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .studio-scene {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 74% 28%, rgba(255,29,45,.12), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 26%);
+    }
+
+    .studio-scene canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .studio-scene::before,
+    .studio-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .studio-scene::before {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 82px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0 1px, transparent 1px 70px);
+      opacity: .36;
+      transform: translate3d(calc(var(--hero-x) * -.12), calc(var(--hero-y) * -.08), 0);
+    }
+
+    .studio-scene::after {
+      background: radial-gradient(ellipse at 50% 45%, transparent 34%, rgba(0,0,0,.62) 100%);
+    }
+
+    .studio-hud {
+      position: absolute;
+      z-index: 8;
+      color: rgba(245,240,231,.62);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .studio-hud.left {
+      left: clamp(18px, 4.5vw, 70px);
+      top: clamp(112px, 17vh, 190px);
+      display: grid;
+      gap: 12px;
+    }
+
+    .studio-hud.right {
+      right: clamp(18px, 5vw, 82px);
+      top: clamp(138px, 23vh, 250px);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .studio-hud .hud-line {
+      width: 120px;
+      height: 1px;
+      background: rgba(245,240,231,.22);
+      transform-origin: left;
+      transform: scaleX(calc(.35 + var(--studio-progress) * .65));
+    }
+
+    .studio-hud strong {
+      display: block;
+      color: rgba(245,240,231,.92);
+      font-size: clamp(20px, 2.1vw, 34px);
+      line-height: 1.12;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     .hero-helmet-canvas {
@@ -389,6 +472,7 @@
       filter: drop-shadow(0 22px 34px rgba(31,36,31,.08));
       transform: translate3d(calc(-24% + var(--helmet-x, 0px)), var(--helmet-y, 0px), 0);
       will-change: transform;
+      display: none;
     }
 
     .home-hero.is-locked .hero-helmet-canvas {
@@ -400,10 +484,10 @@
       position: absolute;
       left: 50%;
       bottom: clamp(168px, 22vh, 220px);
-      z-index: -1;
+      z-index: 4;
       width: min(96vw, 1400px);
       color: transparent;
-      -webkit-text-stroke: 1px rgba(31,36,31,.15);
+      -webkit-text-stroke: 1px rgba(245,240,231,.10);
       transform: translateX(-50%);
       font-size: clamp(80px, 16vw, 250px);
       font-weight: 950;
@@ -429,8 +513,8 @@
       width: fit-content;
       margin-bottom: 18px;
       padding: 9px 12px;
-      color: #1f241f;
-      background: #c8ff00;
+      color: #080303;
+      background: #f5f0e7;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
       font-size: 12px;
       font-weight: 950;
@@ -449,12 +533,12 @@
     }
 
     .home-hero h1 {
-      color: #1f241f;
+      color: var(--paper);
     }
 
     .outline {
       display: inline-block;
-      color: #1f241f;
+      color: var(--paper);
       -webkit-text-stroke: 0;
       text-shadow: none;
     }
@@ -462,7 +546,7 @@
     .cn-name {
       display: block;
       margin-top: 16px;
-      color: #1f241f;
+      color: var(--paper);
       font-size: clamp(30px, 5vw, 70px);
       line-height: .96;
       text-transform: none;
@@ -471,7 +555,7 @@
     .hero-copy {
       max-width: 720px;
       margin: 24px 0 0;
-      color: rgba(31,36,31,.78);
+      color: rgba(245,240,231,.82);
       font-size: clamp(16px, 1.6vw, 20px);
       line-height: 1.68;
     }
@@ -495,9 +579,9 @@
       align-content: end;
       gap: 12px;
       padding: 14px;
-      color: #1f241f;
-      background: rgba(249,249,244,.72);
-      border: 1px solid rgba(31,36,31,.22);
+      color: var(--paper);
+      background: rgba(7,7,7,.58);
+      border: 1px solid rgba(245,240,231,.20);
       border-radius: 8px;
       box-shadow: none;
       backdrop-filter: blur(10px);
@@ -510,7 +594,7 @@
     .next-race > * { position: relative; z-index: 1; }
 
     .micro {
-      color: #1f241f;
+      color: rgba(245,240,231,.72);
       font-size: 11px;
       font-weight: 950;
       text-transform: uppercase;
@@ -527,14 +611,14 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 1px;
-      background: rgba(31,36,31,.14);
-      border: 1px solid rgba(31,36,31,.14);
+      background: rgba(245,240,231,.14);
+      border: 1px solid rgba(245,240,231,.14);
     }
 
     .race-meta span {
       padding: 8px;
-      background: rgba(249,249,244,.76);
-      color: rgba(31,36,31,.68);
+      background: rgba(245,240,231,.08);
+      color: rgba(245,240,231,.72);
       font-size: 10px;
       font-weight: 900;
       text-transform: uppercase;
@@ -1276,6 +1360,17 @@
       .cursor, .cursor-dot, .cursor-label { display: none; }
       .brand small { display: none; }
       .nav-store { min-width: 84px; padding-inline: 12px; }
+      .studio-hud { display: none; }
+      .studio-scene canvas {
+        opacity: .48;
+        filter: saturate(.72) brightness(.72);
+      }
+      .home-hero::after {
+        background:
+          radial-gradient(ellipse at 56% 34%, rgba(0,0,0,.18) 0 24%, rgba(0,0,0,.74) 74%),
+          linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.46) 42%, rgba(5,3,3,.96) 100%);
+        mix-blend-mode: normal;
+      }
       .hero-wordmark { bottom: 282px; text-align: left; }
       .hero-helmet-canvas {
         top: 110px;
@@ -1341,6 +1436,19 @@
   </nav>
 
   <header class="home-hero sticky-item is-unlocked" id="top" data-sticky-hero="target">
+    <div class="studio-scene" id="studioScene" aria-hidden="true">
+      <canvas id="studioCanvas"></canvas>
+    </div>
+    <div class="studio-hud left" aria-hidden="true">
+      <span>Active · Studio / 01</span>
+      <span>Birmingham · CS</span>
+      <span>Operations · Direction</span>
+      <span class="hud-line"></span>
+    </div>
+    <div class="studio-hud right" aria-hidden="true">
+      <strong>AI-ready<br>personal system.</strong>
+      <span>Object · Identity card</span>
+    </div>
     <div class="hero-wordmark" aria-hidden="true">Qixuan Huang</div>
     <canvas class="hero-helmet-canvas" id="helmetCanvas" aria-hidden="true"></canvas>
     <div class="marquee-gl-target-w" aria-hidden="true"><div class="marquee-gl-target"></div></div>
@@ -1782,6 +1890,10 @@
     }
 
     function drawHelmet(now = 0) {
+      if (helmetWidth < 80 || helmetHeight < 80) {
+        requestAnimationFrame(drawHelmet);
+        return;
+      }
       helmetCtx.clearRect(0, 0, helmetWidth, helmetHeight);
       helmetMouse.x += (helmetMouse.tx - helmetMouse.x) * .075;
       helmetMouse.y += (helmetMouse.ty - helmetMouse.y) * .075;
@@ -2083,6 +2195,324 @@
     animateCursor();
     setTimeout(() => transitionGate.classList.add("is-done"), 2300);
     for (let i = 0; i < 18; i++) addSplat(Math.random() * innerWidth, Math.random() * innerHeight, .9);
+  </script>
+  <script src="./assets/vendor/three.global.js"></script>
+  <script>
+    const THREE = window.THREE;
+    const studioHero = document.querySelector(".home-hero");
+    const studioCanvas = document.getElementById("studioCanvas");
+    const studioRoot = document.documentElement;
+
+    if (THREE && studioHero && studioCanvas) {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x070303, 0.035);
+
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+      const renderer = new THREE.WebGLRenderer({
+        canvas: studioCanvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.setClearColor(0x000000, 0);
+
+      const studio = new THREE.Group();
+      scene.add(studio);
+
+      const darkMaterial = new THREE.MeshStandardMaterial({
+        color: 0x0c0707,
+        roughness: 0.72,
+        metalness: 0.12
+      });
+      const wallMaterial = new THREE.MeshStandardMaterial({
+        color: 0x1b0d0b,
+        roughness: 0.84,
+        metalness: 0.05
+      });
+      const floorMaterial = new THREE.MeshStandardMaterial({
+        color: 0x070505,
+        roughness: 0.62,
+        metalness: 0.24
+      });
+
+      const backWall = new THREE.Mesh(new THREE.PlaneGeometry(13, 7.4, 24, 12), wallMaterial);
+      backWall.position.set(0.8, 0.55, -5.2);
+      studio.add(backWall);
+
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(15, 12, 20, 20), floorMaterial);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.set(0.2, -2.35, -0.8);
+      studio.add(floor);
+
+      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(6, 7, 10, 10), darkMaterial);
+      leftWall.rotation.y = Math.PI / 2.7;
+      leftWall.position.set(-4.45, 0.45, -2.5);
+      studio.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 7, 10, 10), darkMaterial);
+      rightWall.rotation.y = -Math.PI / 2.95;
+      rightWall.position.set(5.25, 0.4, -2.15);
+      studio.add(rightWall);
+
+      const windowGroup = new THREE.Group();
+      const windowMat = new THREE.MeshBasicMaterial({
+        color: 0xf5f0e7,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide
+      });
+      for (let i = 0; i < 5; i++) {
+        const bar = new THREE.Mesh(new THREE.PlaneGeometry(i % 2 ? 0.055 : 0.5, i % 2 ? 2.2 : 0.055), windowMat);
+        bar.position.set(-.95 + i * .45, i % 2 ? 0 : .58, 0);
+        windowGroup.add(bar);
+      }
+      windowGroup.position.set(-3.65, 1.12, -3.72);
+      windowGroup.rotation.y = Math.PI / 2.8;
+      studio.add(windowGroup);
+
+      const textureLoader = new THREE.TextureLoader();
+      const coverTexture = textureLoader.load("assets/hd/qixuan-light-contour-cover-hd.jpg");
+      coverTexture.colorSpace = THREE.SRGBColorSpace;
+      const portraitMaterial = new THREE.MeshBasicMaterial({
+        map: coverTexture,
+        transparent: true,
+        opacity: 0.88
+      });
+      const portraitScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.45, 1.94), portraitMaterial);
+      portraitScreen.position.set(1.88, 0.75, -2.85);
+      portraitScreen.rotation.set(-0.05, -0.38, 0.03);
+      studio.add(portraitScreen);
+
+      const screenFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(3.72, 2.12, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0x151111, roughness: 0.42, metalness: 0.45 })
+      );
+      screenFrame.position.copy(portraitScreen.position);
+      screenFrame.position.z -= 0.05;
+      screenFrame.rotation.copy(portraitScreen.rotation);
+      studio.add(screenFrame);
+
+      function makeIdentityCardTexture() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 900;
+        canvas.height = 1260;
+        const card = canvas.getContext("2d");
+        card.fillStyle = "#050505";
+        card.fillRect(0, 0, canvas.width, canvas.height);
+        card.fillStyle = "#f7f4ea";
+        card.font = "900 116px Arial";
+        card.fillText("QIXUAN-25", 58, 150);
+        card.fillStyle = "#c8ff00";
+        card.fillRect(58, 182, 246, 22);
+        card.fillStyle = "#f7f4ea";
+        card.font = "800 42px Arial";
+        card.fillText("CS CREATOR", 58, 292);
+        card.fillText("& OPS BUILDER", 58, 350);
+        card.font = "700 28px Arial";
+        card.fillStyle = "rgba(247,244,234,.74)";
+        card.fillText("BIRMINGHAM / CHANGSHA", 58, 424);
+        card.fillText("PYTHON  JAVA  DATA", 58, 468);
+        card.strokeStyle = "rgba(247,244,234,.28)";
+        card.lineWidth = 3;
+        card.strokeRect(58, 530, 784, 520);
+        card.fillStyle = "rgba(247,244,234,.07)";
+        for (let y = 566; y < 1030; y += 42) card.fillRect(94, y, 712, 2);
+        card.fillStyle = "#f7f4ea";
+        card.font = "900 78px Arial";
+        card.fillText("QH", 102, 760);
+        card.font = "900 34px Arial";
+        card.fillText("IDENTITY CARD", 102, 836);
+        card.fillStyle = "rgba(247,244,234,.66)";
+        card.font = "700 25px Arial";
+        card.fillText("SCROLL / ROTATE / ENTER", 102, 898);
+        card.fillStyle = "#f7f4ea";
+        for (let x = 58; x < 840; x += 18) {
+          const h = 24 + Math.sin(x * .05) * 14;
+          card.fillRect(x, 1136 - h, 8, h);
+        }
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
+      const identityCard = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.65, 2.32),
+        new THREE.MeshStandardMaterial({
+          map: makeIdentityCardTexture(),
+          roughness: 0.38,
+          metalness: 0.18,
+          side: THREE.DoubleSide
+        })
+      );
+      identityCard.position.set(2.55, -0.55, 0.65);
+      identityCard.rotation.set(-0.06, -0.58, 0.04);
+      studio.add(identityCard);
+
+      const cardBack = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.65, 2.32),
+        new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.42, metalness: 0.35, side: THREE.DoubleSide })
+      );
+      cardBack.position.z = -0.025;
+      identityCard.add(cardBack);
+
+      const chipMaterial = new THREE.MeshStandardMaterial({
+        color: 0x161616,
+        roughness: 0.35,
+        metalness: 0.7,
+        emissive: 0x1b0505,
+        emissiveIntensity: 0.2
+      });
+      const accentMaterial = new THREE.MeshStandardMaterial({
+        color: 0xc8ff00,
+        roughness: 0.28,
+        metalness: 0.28,
+        emissive: 0x274000,
+        emissiveIntensity: 0.36
+      });
+      const floaters = [];
+      const floaterData = [
+        [-1.6, 1.42, -1.2, .42, .09, .42],
+        [3.35, 1.38, -1.2, .72, .08, .48],
+        [-2.55, -.65, .15, .62, .1, .34],
+        [0.5, 1.85, -2.4, .36, .06, .36],
+        [4.15, -.2, -2.15, .36, .08, .9]
+      ];
+      floaterData.forEach((item, index) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(item[3], item[4], item[5]), index === 1 ? accentMaterial : chipMaterial);
+        mesh.position.set(item[0], item[1], item[2]);
+        mesh.rotation.set(index * .42, index * -.34, index * .19);
+        studio.add(mesh);
+        floaters.push(mesh);
+      });
+
+      const monitorTexture = new THREE.CanvasTexture((() => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 420;
+        const m = canvas.getContext("2d");
+        m.fillStyle = "#080808";
+        m.fillRect(0, 0, 640, 420);
+        m.fillStyle = "#f5f0e7";
+        m.font = "900 42px Arial";
+        m.fillText("BUILD", 48, 82);
+        m.fillText("SYSTEMS", 48, 136);
+        m.fillStyle = "#c8ff00";
+        for (let i = 0; i < 18; i++) m.fillRect(48 + i * 28, 340 - Math.sin(i * .8) * 80, 10, 78 + Math.sin(i * .5) * 34);
+        m.strokeStyle = "rgba(245,240,231,.28)";
+        m.strokeRect(34, 34, 572, 352);
+        return canvas;
+      })());
+      monitorTexture.colorSpace = THREE.SRGBColorSpace;
+      const monitor = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.5, .98),
+        new THREE.MeshBasicMaterial({ map: monitorTexture })
+      );
+      monitor.position.set(-2.05, 0.25, -2.35);
+      monitor.rotation.set(0.04, 0.42, -0.04);
+      studio.add(monitor);
+
+      const points = new Float32Array(420 * 3);
+      for (let i = 0; i < points.length; i += 3) {
+        points[i] = (Math.random() - .5) * 9;
+        points[i + 1] = (Math.random() - .5) * 5.2;
+        points[i + 2] = -5 + Math.random() * 5.5;
+      }
+      const dust = new THREE.Points(
+        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(points, 3)),
+        new THREE.PointsMaterial({ color: 0xf5f0e7, size: 0.012, transparent: true, opacity: 0.42 })
+      );
+      studio.add(dust);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.36));
+      const keyLight = new THREE.PointLight(0xf5f0e7, 2.2, 12);
+      keyLight.position.set(-3.8, 2.2, 2.4);
+      scene.add(keyLight);
+      const redLight = new THREE.PointLight(0xff1d2d, 2.8, 10);
+      redLight.position.set(3.4, .4, 1.8);
+      scene.add(redLight);
+      const limeLight = new THREE.PointLight(0xc8ff00, 1.1, 6);
+      limeLight.position.set(1.4, 1.6, .8);
+      scene.add(limeLight);
+
+      const studioMouse = { x: 0, y: 0, tx: 0, ty: 0 };
+      let studioProgress = 0;
+      let canvasWidth = 1;
+      let canvasHeight = 1;
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function resizeStudio() {
+        const rect = studioHero.getBoundingClientRect();
+        canvasWidth = Math.max(1, Math.round(rect.width));
+        canvasHeight = Math.max(1, Math.round(rect.height));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(canvasWidth, canvasHeight, false);
+        camera.aspect = canvasWidth / canvasHeight;
+        camera.updateProjectionMatrix();
+      }
+
+      function updateStudioProgress() {
+        const rect = studioHero.getBoundingClientRect();
+        const travel = Math.max(1, rect.height - window.innerHeight * .35);
+        studioProgress = clamp(-rect.top / travel, 0, 1);
+        studioRoot.style.setProperty("--studio-progress", studioProgress.toFixed(3));
+      }
+
+      function renderStudio(now = 0) {
+        const t = now * 0.001;
+        studioMouse.x += (studioMouse.tx - studioMouse.x) * 0.055;
+        studioMouse.y += (studioMouse.ty - studioMouse.y) * 0.055;
+
+        const heroVisible = studioHero.getBoundingClientRect().bottom > 0 && studioHero.getBoundingClientRect().top < window.innerHeight;
+        const p = studioProgress;
+        camera.position.x = -0.25 + studioMouse.x * 0.44 + p * 0.32;
+        camera.position.y = 0.12 - studioMouse.y * 0.28 + p * 0.18;
+        camera.position.z = 7.4 - p * 1.55;
+        camera.lookAt(0.42 + studioMouse.x * 0.22, -0.14 - studioMouse.y * 0.1, -2.15);
+
+        studio.rotation.y = -0.04 + studioMouse.x * 0.06 + p * 0.13;
+        studio.rotation.x = studioMouse.y * 0.025 - p * 0.025;
+
+        identityCard.position.x = 2.55 - p * 0.7;
+        identityCard.position.y = -0.55 + Math.sin(t * 0.7) * 0.045 + p * 0.2;
+        identityCard.position.z = 0.65 + p * 0.62;
+        identityCard.rotation.x = -0.07 + studioMouse.y * 0.16;
+        identityCard.rotation.y = -0.62 + p * 1.08 + studioMouse.x * 0.35;
+        identityCard.rotation.z = 0.04 + Math.sin(t * .45) * 0.018;
+
+        portraitScreen.position.x = 1.88 - p * 0.34;
+        portraitScreen.rotation.y = -0.38 + studioMouse.x * 0.09;
+        screenFrame.position.copy(portraitScreen.position);
+        screenFrame.position.z -= 0.05;
+
+        monitor.rotation.y = 0.42 + studioMouse.x * 0.08;
+        monitor.rotation.x = 0.04 - studioMouse.y * 0.04;
+        dust.rotation.y = t * 0.018 + studioMouse.x * .05;
+
+        floaters.forEach((mesh, index) => {
+          mesh.rotation.x += 0.0025 + index * 0.00045;
+          mesh.rotation.y += 0.0035 + index * 0.0006;
+          mesh.position.y += Math.sin(t * (0.7 + index * 0.08) + index) * 0.0018;
+        });
+
+        if (heroVisible) renderer.render(scene, camera);
+        requestAnimationFrame(renderStudio);
+      }
+
+      window.addEventListener("resize", resizeStudio, { passive: true });
+      window.addEventListener("scroll", updateStudioProgress, { passive: true });
+      window.addEventListener("pointermove", (event) => {
+        studioMouse.tx = event.clientX / window.innerWidth - .5;
+        studioMouse.ty = event.clientY / window.innerHeight - .5;
+      }, { passive: true });
+
+      resizeStudio();
+      updateStudioProgress();
+      renderStudio();
+    }
   </script>
 </body>
 </html>

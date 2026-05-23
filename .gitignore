@@ -6,6 +6,8 @@ assets/hd/*
 !assets/hd/profile-21-hd.jpg
 !assets/hd/profile-25-hd.jpg
 !assets/hd/helmet-cover-premium-hd.jpg
+.tools/
+.video-review/
 *.log
 Thumbs.db
 .DS_Store
